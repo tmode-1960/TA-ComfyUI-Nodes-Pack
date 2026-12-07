@@ -2,9 +2,9 @@
 ================================================================================
 Node Name   : TA KSampler
 Created     : 2026-03-07
-Modified    : 2026-09-26
+Modified    : 2026-12-07
 Copyright   : © 2026, Thomas Möhrling (thomo.ART)
-Version     : 2.3
+Version     : 2.4
 --------------------------------------------------------------------------------
 Part of ComfyUI-TA-Nodes-Pack
 License     : Apache 2.0
@@ -15,6 +15,7 @@ Description:
     Provides per-step live latent2rgb preview via pbar.update_absolute(),
     identical in behaviour to ComfyUI's built-in KSampler preview.
 Changelog:
+    2.4   2026-12-07  Record resolved sampling parameters and seed into extra_pnginfo
     2.3   2026-09-26  Default downscale ratios (8/1) when the latent source omits the ratio keys (Fix: ResolutionMaster -> Qwen-Image-2.1)
     2.2   2026-09-26  Pass downscale_ratio_spacial/_temporal to fix_empty_latent_channels (Fix: latent size for Qwen-Image-2.1)
     2.1   2026-03-14  Error fixes and updates
@@ -32,6 +33,11 @@ import comfy.sample
 import comfy.samplers
 import comfy.utils
 import latent_preview
+
+try:
+    from .ta_metadata_utils import record_ta_metadata
+except ImportError:
+    from ta_metadata_utils import record_ta_metadata
 
 
 # ── latent2rgb conversion factors (ComfyUI Latent2RGBPreviewer, 4+16 channel) ─
@@ -228,6 +234,10 @@ class TAKSampler:
                 "return_with_leftover_noise": (["disable", "enable"], {"default": "disable"}),
                 "preview": ("BOOLEAN", {"default": True, "label_on": "true", "label_off": "false"}),
             },
+            "hidden": {
+                "extra_pnginfo": "EXTRA_PNGINFO",
+                "unique_id": "UNIQUE_ID",
+            },
         }
 
     def sample(
@@ -246,6 +256,8 @@ class TAKSampler:
         end_at_step,
         return_with_leftover_noise,
         preview,
+        extra_pnginfo=None,
+        unique_id=None,
     ):
         """
         Executes the sampling process and returns the resulting latent tensor.
@@ -298,6 +310,23 @@ class TAKSampler:
             print(f"[TAKSampler] ⚠️ Unknown scheduler '{scheduler}', "
                   f"using 'normal'. Available: {available_schedulers}")
             scheduler = "normal"
+
+        record_ta_metadata(
+            extra_pnginfo,
+            "ksampler",
+            {
+                "seed": int(noise_seed),
+                "steps": int(steps),
+                "cfg": float(cfg),
+                "sampler_name": str(sampler_name),
+                "scheduler": str(scheduler),
+                "start_at_step": int(start_at_step),
+                "end_at_step": int(end_at_step),
+                "add_noise": str(add_noise),
+                "return_with_leftover_noise": str(return_with_leftover_noise),
+            },
+            unique_id=unique_id,
+        )
 
         # ── Flags ──────────────────────────────────────────────────────────
         disable_noise      = (add_noise == "disable")

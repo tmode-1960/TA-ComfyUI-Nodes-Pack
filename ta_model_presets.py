@@ -2,9 +2,9 @@
 ================================================================================
 Node Name   : TA Model Presets
 Created     : 2025
-Modified    : 2026-03-11
+Modified    : 2026-12-07
 Copyright   : © 2026, Thomas Möhrling (thomo.ART)
-Version     : 2.0
+Version     : 2.1
 --------------------------------------------------------------------------------
 Part of ComfyUI-TA-Nodes-Pack
 License     : Apache 2.0
@@ -15,6 +15,8 @@ Description:
     Diffusion Models [D], GGUF UNet models [G], and full Checkpoints [C].
     Includes a browser-based preset editor at:
     http://localhost:8188/ta_model_presets/ui
+Changelog:
+    2.1  2026-12-07  Record resolved model preset metadata into extra_pnginfo
 ================================================================================
 """
 
@@ -29,6 +31,11 @@ import torch
 from contextlib import redirect_stderr, redirect_stdout
 from aiohttp import web
 from server import PromptServer
+
+try:
+    from .ta_metadata_utils import record_ta_metadata
+except ImportError:
+    from ta_metadata_utils import record_ta_metadata
 
 # ──────────────────────────────────────────────
 #  Paths
@@ -573,7 +580,11 @@ class TAModelPreset:
                 "preset": (names, {
                     "tooltip": "Editor: http://localhost:8188/ta_model_presets/ui"
                 }),
-            }
+            },
+            "hidden": {
+                "extra_pnginfo": "EXTRA_PNGINFO",
+                "unique_id": "UNIQUE_ID",
+            },
         }
 
     RETURN_TYPES = ("MODEL", "CLIP", "VAE", "TA_MODEL_NAME")
@@ -581,7 +592,7 @@ class TAModelPreset:
     FUNCTION = "load_preset"
     CATEGORY = "TA Nodes/loaders"
 
-    def load_preset(self, preset: str):
+    def load_preset(self, preset: str, extra_pnginfo=None, unique_id=None):
         """
         Loads all model components defined by the selected preset.
 
@@ -682,12 +693,32 @@ class TAModelPreset:
 
         # ── ModelSamplingAuraFlow patch (optional) ──
         shift_raw = p.get("shift", "")
+        applied_shift = None
         if shift_raw != "" and shift_raw is not None:
             try:
                 shift = float(shift_raw)
                 model = _apply_auraflow_patch(model, shift)
+                applied_shift = shift
             except (ValueError, TypeError):
                 pass
+
+        record_ta_metadata(
+            extra_pnginfo,
+            "model",
+            {
+                "preset": preset,
+                "model_name": model_name_only,
+                "model_file": mname,
+                "kind": kind,
+                "clip_name_1": clip_name_1,
+                "clip_name_2": clip_name_2,
+                "vae_name": vae_name,
+                "clip_type": clip_type,
+                "weight_dtype": weight_dtype,
+                "shift": applied_shift,
+            },
+            unique_id=unique_id,
+        )
 
         print(f"[TAModelPreset] Loaded: Preset='{preset}' [{kind.upper()}]{dual} '{model_name_only}'")
         return (model, clip, vae, model_name_only)

@@ -2,9 +2,9 @@
 ================================================================================
 Node Name   : TA Sampler Preset
 Created     : 2026-03-07
-Modified    : 2026-03-14
+Modified    : 2026-12-07
 Copyright   : © 2026, Thomas Möhrling (thomo.ART)
-Version     : 2.2
+Version     : 2.3
 --------------------------------------------------------------------------------
 Part of ComfyUI-TA-Nodes-Pack
 License     : Apache 2.0
@@ -14,6 +14,8 @@ Description:
     All outputs are directly connectable to TA KSampler. Includes a
     browser-based preset editor at:
     http://localhost:8188/ta_sampler_presets/ui
+Changelog:
+    2.3  2026-12-07  Record resolved sampler preset metadata into extra_pnginfo
 ================================================================================
 """
 
@@ -21,6 +23,11 @@ import os
 import json
 from aiohttp import web
 from server import PromptServer
+
+try:
+    from .ta_metadata_utils import record_ta_metadata
+except ImportError:
+    from ta_metadata_utils import record_ta_metadata
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -314,9 +321,13 @@ class TASamplerPreset:
                     "tooltip": "Select preset. Editor: http://localhost:8188/ta_sampler_presets/ui",
                 }),
             },
+            "hidden": {
+                "extra_pnginfo": "EXTRA_PNGINFO",
+                "unique_id": "UNIQUE_ID",
+            },
         }
 
-    def get_preset(self, preset: str):
+    def get_preset(self, preset: str, extra_pnginfo=None, unique_id=None):
         """
         Loads the selected preset from ta_sampler_presets.json and returns all
         its parameters as individual typed outputs.
@@ -357,13 +368,35 @@ class TASamplerPreset:
               f"sampler={p['sampler_name']} scheduler={p['scheduler']} "
               f"start={p['start_at_step']} end={p['end_at_step']}")
 
+        steps_val = int(p["steps"])
+        cfg_val = float(p["cfg"])
+        sampler_val = str(p["sampler_name"])
+        scheduler_val = str(p["scheduler"])
+        start_val = int(p["start_at_step"])
+        end_val = int(p["end_at_step"])
+
+        record_ta_metadata(
+            extra_pnginfo,
+            "sampler",
+            {
+                "preset": preset,
+                "steps": steps_val,
+                "cfg": cfg_val,
+                "sampler_name": sampler_val,
+                "scheduler": scheduler_val,
+                "start_at_step": start_val,
+                "end_at_step": end_val,
+            },
+            unique_id=unique_id,
+        )
+
         return (
-            int(p["steps"]),
-            float(p["cfg"]),
-            str(p["sampler_name"]),
-            str(p["scheduler"]),
-            int(p["start_at_step"]),
-            int(p["end_at_step"]),
+            steps_val,
+            cfg_val,
+            sampler_val,
+            scheduler_val,
+            start_val,
+            end_val,
             info,
         )
 

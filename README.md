@@ -40,6 +40,11 @@ This project was inspired by or builds upon the following open-source works:
 - ComfyUI: 0.38.0
 
 ## Changelog
+**v2.2.6 embedded resolved generation metadata & A1111 parameters into PNGs**
+- added `ta_metadata_utils.py` v1.0 for structured `extra_pnginfo["ta_metadata"]` recording and A1111-compatible `parameters` formatting
+- updated `ta_model_presets.py` (v2.1), `ta_sampler_preset.py` (v2.3), and `ta_ksampler.py` (v2.4) to record resolved model, sampler, and seed values into `extra_pnginfo` without altering `prompt` or `workflow`
+- updated `ta_save_image_with_prompt.py` (v2.1) to embed `ta_metadata` and plain-text A1111 `parameters` (including final positive/negative prompts) directly into saved PNGs
+
 **v2.2.4 cleaned example workflow (`TA-FLEXMOD-LLM v2.90.json`)**
 - removed leftover example prompt texts from `TA-FLEXMOD-LLM v2.90.json`
 
