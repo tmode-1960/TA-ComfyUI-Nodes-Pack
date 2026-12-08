@@ -40,6 +40,9 @@ This project was inspired by or builds upon the following open-source works:
 - ComfyUI: 0.38.0
 
 ## Changelog
+**v2.2.7 fixed `TASamplerPreset.IS_CHANGED` warning with hidden inputs**
+- updated `ta_sampler_preset.py` (v2.4) so `TASamplerPreset.IS_CHANGED` accepts `**kwargs` (e.g. `extra_pnginfo`, `unique_id`) passed by ComfyUI
+
 **v2.2.6 embedded resolved generation metadata & A1111 parameters into PNGs**
 - added `ta_metadata_utils.py` v1.0 for structured `extra_pnginfo["ta_metadata"]` recording and A1111-compatible `parameters` formatting
 - updated `ta_model_presets.py` (v2.1), `ta_sampler_preset.py` (v2.3), and `ta_ksampler.py` (v2.4) to record resolved model, sampler, and seed values into `extra_pnginfo` without altering `prompt` or `workflow`
