@@ -2,9 +2,9 @@
 ================================================================================
 Node Name   : TA Sampler Preset
 Created     : 2026-03-07
-Modified    : 2026-12-07
+Modified    : 2026-12-08
 Copyright   : © 2026, Thomas Möhrling (thomo.ART)
-Version     : 2.3
+Version     : 2.4
 --------------------------------------------------------------------------------
 Part of ComfyUI-TA-Nodes-Pack
 License     : Apache 2.0
@@ -15,6 +15,7 @@ Description:
     browser-based preset editor at:
     http://localhost:8188/ta_sampler_presets/ui
 Changelog:
+    2.4  2026-12-08  Accept extra hidden kwargs in TASamplerPreset.IS_CHANGED
     2.3  2026-12-07  Record resolved sampler preset metadata into extra_pnginfo
 ================================================================================
 """
@@ -283,7 +284,7 @@ class TASamplerPreset:
     RETURN_NAMES = ("steps", "cfg",   "sampler_name", "scheduler", "start_at_step", "end_at_step", "info",)
 
     @classmethod
-    def IS_CHANGED(cls, preset: str):
+    def IS_CHANGED(cls, preset: str, **kwargs):
         """
         Returns the last-modified timestamp of ta_sampler_presets.json.
 
@@ -294,6 +295,7 @@ class TASamplerPreset:
 
         Args:
             preset (str): Currently selected preset name (unused).
+            **kwargs: Additional hidden inputs passed by ComfyUI (unused).
 
         Returns:
             float: mtime of the JSON file, or 0.0 if the file does not exist.
