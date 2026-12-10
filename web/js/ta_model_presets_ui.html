@@ -306,6 +306,10 @@
                         ${buildSelect("model_file", i, modelFiles, p.model_file||'')}
                     </div>
                     <div class="field form-full">
+                        <label>Unconditional Model <span style="color:#a78bfa;font-size:0.7rem;">(optional – Dual-Model CFG z. B. Ideogram 4)</span></label>
+                        ${buildSelect("unconditional_model", i, modelFiles, p.unconditional_model||'')}
+                    </div>
+                    <div class="field form-full">
                         <label>CLIP 1</label>
                         ${buildSelect("clip_name_1", i, clipFiles, p.clip_name_1 || p.clip_name || '')}
                     </div>
@@ -429,7 +433,7 @@
     function addPreset() {
         presets.push({
             name: `Preset ${presets.length + 1}`,
-            model_file: "", clip_name_1: "", clip_name_2: "",
+            model_file: "", unconditional_model: "", clip_name_1: "", clip_name_2: "",
             clip_type: "auto", clip_device: "default", vae_name: "",
             weight_dtype: "auto", shift: ""
         });

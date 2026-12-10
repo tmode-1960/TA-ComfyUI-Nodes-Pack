@@ -2,9 +2,9 @@
 ================================================================================
 Node Name   : TA Model Presets
 Created     : 2025
-Modified    : 2026-12-07
+Modified    : 2026-12-10
 Copyright   : © 2026, Thomas Möhrling (thomo.ART)
-Version     : 2.1
+Version     : 2.2
 --------------------------------------------------------------------------------
 Part of ComfyUI-TA-Nodes-Pack
 License     : Apache 2.0
@@ -16,6 +16,7 @@ Description:
     Includes a browser-based preset editor at:
     http://localhost:8188/ta_model_presets/ui
 Changelog:
+    2.2  2026-12-10  Add optional unconditional_model support with model_uncond and is_dual_model outputs
     2.1  2026-12-07  Record resolved model preset metadata into extra_pnginfo
 ================================================================================
 """
@@ -548,6 +549,67 @@ def _load_clip(clip_name_1: str, clip_name_2: str, clip_type: str):
         return None
 
 
+def _load_model_entry(model_file: str, weight_dtype: str = "auto"):
+    """
+    Loads a single model entry specified with a [D], [G], or [C] prefix.
+
+    Args:
+        model_file (str):   Normalized preset model_file string.
+        weight_dtype (str): Weight dtype override for diffusion models.
+
+    Returns:
+        tuple: (model, clip, vae, kind, mname)
+
+    Raises:
+        ValueError: If model_file does not start with [D], [G], or [C].
+    """
+    if model_file.startswith("[D] "):
+        kind  = "diffusion"
+        mname = model_file[4:]
+    elif model_file.startswith("[G] "):
+        kind  = "gguf"
+        mname = model_file[4:]
+    elif model_file.startswith("[C] "):
+        kind  = "checkpoint"
+        mname = model_file[4:]
+    else:
+        raise ValueError(f"[TAModelPreset] Unknown model_file format: '{model_file}'")
+
+    model = clip = vae = None
+
+    if kind == "diffusion":
+        unet_path = folder_paths.get_full_path("diffusion_models", mname)
+        model_options = {}
+        if weight_dtype == "fp8_e4m3fn":
+            model_options["weight_dtype"] = torch.float8_e4m3fn
+        elif weight_dtype == "fp8_e5m2":
+            model_options["weight_dtype"] = torch.float8_e5m2
+        with torch.inference_mode():
+            if model_options:
+                model = comfy.sd.load_diffusion_model(unet_path, model_options=model_options)
+            else:
+                model = comfy.sd.load_diffusion_model(unet_path)
+
+    elif kind == "gguf":
+        model = _load_gguf(mname)
+
+    elif kind == "checkpoint":
+        # CLIP and VAE are bundled inside the checkpoint
+        ckpt_path = folder_paths.get_full_path("checkpoints", mname)
+        with torch.inference_mode():
+            out = comfy.sd.load_checkpoint_guess_config(
+                ckpt_path,
+                output_vae=True,
+                output_clip=True,
+                embedding_directory=folder_paths.get_folder_paths("embeddings"),
+            )
+        model = out[0]
+        clip  = out[1]
+        vae   = out[2]
+
+    return model, clip, vae, kind, mname
+
+
 # ──────────────────────────────────────────────
 #  Node
 # ──────────────────────────────────────────────
@@ -587,8 +649,8 @@ class TAModelPreset:
             },
         }
 
-    RETURN_TYPES = ("MODEL", "CLIP", "VAE", "TA_MODEL_NAME")
-    RETURN_NAMES = ("model", "clip", "vae", "model_name")
+    RETURN_TYPES = ("MODEL", "CLIP", "VAE", "TA_MODEL_NAME", "MODEL", "BOOLEAN")
+    RETURN_NAMES = ("model", "clip", "vae", "model_name", "model_uncond", "is_dual_model")
     FUNCTION = "load_preset"
     CATEGORY = "TA Nodes/loaders"
 
@@ -599,18 +661,21 @@ class TAModelPreset:
         Reads the preset from ta_model_presets.json, parses the [D]/[G]/[C]
         model_file prefix to select the loading strategy, then loads the model,
         CLIP (if not provided by a checkpoint), and VAE (if not provided by a
-        checkpoint). Optionally applies the ModelSamplingAuraFlow shift patch
-        if the preset includes a non-empty 'shift' value.
+        checkpoint). Optionally loads a separate unconditional_model for
+        dual-model CFG architectures (e.g. Ideogram 4) and applies the
+        ModelSamplingAuraFlow shift patch if a 'shift' value is set.
 
         Args:
             preset (str): Name of the preset to load, as listed in the dropdown.
 
         Returns:
-            tuple: (model, clip, vae, model_name_only) where:
+            tuple: (model, clip, vae, model_name_only, model_uncond, is_dual_model) where:
                    - model           : loaded ComfyUI MODEL object
                    - clip            : CLIP object or None
                    - vae             : VAE object or None
                    - model_name_only : bare filename string without path/extension
+                   - model_uncond    : optional unconditional MODEL object or None
+                   - is_dual_model   : True if unconditional_model is configured, else False
 
         Raises:
             ValueError: If the preset name is not found or model_file has an
@@ -620,58 +685,23 @@ class TAModelPreset:
         if p is None:
             raise ValueError(f"[TAModelPreset] Preset '{preset}' not found.")
 
-        model_file   = _normalize(p.get("model_file", ""))
-        clip_name_1  = _normalize(p.get("clip_name_1", p.get("clip_name", "")))
-        clip_name_2  = _normalize(p.get("clip_name_2", ""))
-        vae_name     = _normalize(p.get("vae_name", ""))
-        clip_type    = p.get("clip_type", "auto")
-        clip_device  = p.get("clip_device", "default")
-        weight_dtype = p.get("weight_dtype", "auto")
+        model_file          = _normalize(p.get("model_file", ""))
+        unconditional_model = _normalize(p.get("unconditional_model", ""))
+        clip_name_1         = _normalize(p.get("clip_name_1", p.get("clip_name", "")))
+        clip_name_2         = _normalize(p.get("clip_name_2", ""))
+        vae_name            = _normalize(p.get("vae_name", ""))
+        clip_type           = p.get("clip_type", "auto")
+        clip_device         = p.get("clip_device", "default")
+        weight_dtype        = p.get("weight_dtype", "auto")
 
-        if model_file.startswith("[D] "):
-            kind  = "diffusion"
-            mname = model_file[4:]
-        elif model_file.startswith("[G] "):
-            kind  = "gguf"
-            mname = model_file[4:]
-        elif model_file.startswith("[C] "):
-            kind  = "checkpoint"
-            mname = model_file[4:]
-        else:
-            raise ValueError(f"[TAModelPreset] Unknown model_file format: '{model_file}'")
+        # ── Load primary model ──
+        model, clip, vae, kind, mname = _load_model_entry(model_file, weight_dtype)
 
-        model = clip = vae = None
-
-        # ── Load model ──
-        if kind == "diffusion":
-            unet_path = folder_paths.get_full_path("diffusion_models", mname)
-            model_options = {}
-            if weight_dtype == "fp8_e4m3fn":
-                model_options["weight_dtype"] = torch.float8_e4m3fn
-            elif weight_dtype == "fp8_e5m2":
-                model_options["weight_dtype"] = torch.float8_e5m2
-            with torch.inference_mode():
-                if model_options:
-                    model = comfy.sd.load_diffusion_model(unet_path, model_options=model_options)
-                else:
-                    model = comfy.sd.load_diffusion_model(unet_path)
-
-        elif kind == "gguf":
-            model = _load_gguf(mname)
-
-        elif kind == "checkpoint":
-            # CLIP and VAE are bundled inside the checkpoint
-            ckpt_path = folder_paths.get_full_path("checkpoints", mname)
-            with torch.inference_mode():
-                out = comfy.sd.load_checkpoint_guess_config(
-                    ckpt_path,
-                    output_vae=True,
-                    output_clip=True,
-                    embedding_directory=folder_paths.get_folder_paths("embeddings"),
-                )
-            model = out[0]
-            clip  = out[1]
-            vae   = out[2]
+        # ── Load optional unconditional model (Dual-Model CFG) ──
+        model_uncond = None
+        is_dual_model = bool(unconditional_model)
+        if is_dual_model:
+            model_uncond, _, _, _, _ = _load_model_entry(unconditional_model, weight_dtype)
 
         # ── Load CLIP (only if not already provided by a checkpoint) ──
         if clip is None and clip_name_1:
@@ -698,6 +728,8 @@ class TAModelPreset:
             try:
                 shift = float(shift_raw)
                 model = _apply_auraflow_patch(model, shift)
+                if model_uncond is not None:
+                    model_uncond = _apply_auraflow_patch(model_uncond, shift)
                 applied_shift = shift
             except (ValueError, TypeError):
                 pass
@@ -709,6 +741,8 @@ class TAModelPreset:
                 "preset": preset,
                 "model_name": model_name_only,
                 "model_file": mname,
+                "unconditional_model": unconditional_model,
+                "is_dual_model": is_dual_model,
                 "kind": kind,
                 "clip_name_1": clip_name_1,
                 "clip_name_2": clip_name_2,
@@ -720,8 +754,9 @@ class TAModelPreset:
             unique_id=unique_id,
         )
 
-        print(f"[TAModelPreset] Loaded: Preset='{preset}' [{kind.upper()}]{dual} '{model_name_only}'")
-        return (model, clip, vae, model_name_only)
+        dual_model_tag = " [Dual-Model]" if is_dual_model else ""
+        print(f"[TAModelPreset] Loaded: Preset='{preset}' [{kind.upper()}]{dual}{dual_model_tag} '{model_name_only}'")
+        return (model, clip, vae, model_name_only, model_uncond, is_dual_model)
 
 
 NODE_CLASS_MAPPINGS = {
