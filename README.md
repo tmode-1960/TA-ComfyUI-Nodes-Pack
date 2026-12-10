@@ -40,6 +40,10 @@ This project was inspired by or builds upon the following open-source works:
 - ComfyUI: 0.38.0
 
 ## Changelog
+**v2.2.8 added optional `unconditional_model` support for Dual-Model CFG in `TAModelPreset`**
+- updated `ta_model_presets.py` (v2.2) with optional `unconditional_model` loading, metadata recording, and backwards-compatible `model_uncond` (`MODEL`) and `is_dual_model` (`BOOLEAN`) outputs
+- updated `web/js/ta_model_presets_ui.html` with an optional `Unconditional Model` selector in the preset editor
+
 **v2.2.7 fixed `TASamplerPreset.IS_CHANGED` warning with hidden inputs**
 - updated `ta_sampler_preset.py` (v2.4) so `TASamplerPreset.IS_CHANGED` accepts `**kwargs` (e.g. `extra_pnginfo`, `unique_id`) passed by ComfyUI
 
