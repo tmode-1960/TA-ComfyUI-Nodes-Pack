@@ -2,9 +2,9 @@
 ================================================================================
 Node Name   : TA LLM Prompt Selector
 Created     : 2025
-Modified    : 2026-03-11
+Modified    : 2026-12-15
 Copyright   : © 2026, Thomas Möhrling (thomo.ART)
-Version     : 2.0
+Version     : 2.1
 --------------------------------------------------------------------------------
 Part of ComfyUI-TA-Nodes-Pack
 License     : Apache 2.0
@@ -13,6 +13,11 @@ Description:
     Selects between a text-to-image prompt and an image-to-image prompt based
     on the current LLM status. When the LLM is active and a text2prompt string
     is present, text2prompt is forwarded; otherwise image2prompt is used.
+    Optionally appends an additional_prompt (e.g. style booster) to the
+    selected prompt.
+
+Changelog:
+    2.1  2026-12-15  Add optional additional_prompt input appended to selected prompt
 ================================================================================
 """
 
@@ -58,6 +63,12 @@ class TA_LLM_PromptSelector:
                     "multiline": True,
                     "default": ""
                 })
+            },
+            "optional": {
+                "additional_prompt": ("STRING", {
+                    "forceInput": True,
+                    "default": ""
+                })
             }
         }
 
@@ -65,26 +76,40 @@ class TA_LLM_PromptSelector:
     FUNCTION = "select_prompt"
     CATEGORY = "ThomasAI"
 
-    def select_prompt(self, llm_status, text2prompt, image2prompt):
+    def select_prompt(self, llm_status, text2prompt, image2prompt, additional_prompt=""):
         """
         Returns the appropriate prompt string based on LLM status and input content.
 
         Selection logic:
           - If llm_status is a non-empty string other than 'DISABLED' AND
-            text2prompt is non-empty → return text2prompt.
-          - Otherwise → return image2prompt.
+            text2prompt is non-empty → select text2prompt.
+          - Otherwise → select image2prompt.
+          - If additional_prompt is non-empty → append it with ', ' (or return it
+            alone if the selected prompt is empty).
 
         Args:
-            llm_status (str):   Status indicator from an upstream LLM node.
-                                'DISABLED' or empty string means the LLM is off.
-            text2prompt (str):  LLM-generated prompt for the text-to-image path.
-            image2prompt (str): Fallback prompt for the image-to-image path.
+            llm_status (str):        Status indicator from an upstream LLM node.
+                                     'DISABLED' or empty string means the LLM is off.
+            text2prompt (str):       LLM-generated prompt for the text-to-image path.
+            image2prompt (str):      Fallback prompt for the image-to-image path.
+            additional_prompt (str): Optional style/quality booster appended to the
+                                     selected prompt. Defaults to ''.
 
         Returns:
             tuple[str]: Single-element tuple containing the selected prompt string.
         """
+        if text2prompt is None: text2prompt = ""
+        if image2prompt is None: image2prompt = ""
+        if additional_prompt is None: additional_prompt = ""
+
         # Auto-select logic: use text2prompt if LLM is active and prompt is present,
         # otherwise fall back to image2prompt.
         if llm_status and llm_status.strip() != "DISABLED" and text2prompt.strip():
-            return (text2prompt,)
-        return (image2prompt,)
+            selected = text2prompt
+        else:
+            selected = image2prompt
+
+        if additional_prompt.strip():
+            parts = [p for p in [selected, additional_prompt] if p.strip()]
+            return (", ".join(parts),)
+        return (selected,)

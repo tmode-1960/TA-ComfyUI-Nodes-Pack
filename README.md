@@ -40,6 +40,9 @@ This project was inspired by or builds upon the following open-source works:
 - ComfyUI: 0.38.0
 
 ## Changelog
+**v2.2.9 added optional `additional_prompt` support to `TA_LLM_PromptSelector`**
+- updated `ta_llm_prompt_selector.py` (v2.1) with an optional `additional_prompt` input (`STRING`, `forceInput=True`) that appends style/quality boosters with `, ` to the selected prompt (`text2prompt` or `image2prompt`)
+
 **v2.2.8 added optional `unconditional_model` support for Dual-Model CFG in `TAModelPreset`**
 - updated `ta_model_presets.py` (v2.2) with optional `unconditional_model` loading, metadata recording, and backwards-compatible `model_uncond` (`MODEL`) and `is_dual_model` (`BOOLEAN`) outputs
 - updated `web/js/ta_model_presets_ui.html` with an optional `Unconditional Model` selector in the preset editor
