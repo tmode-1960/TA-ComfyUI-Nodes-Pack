@@ -28,16 +28,16 @@ This project was inspired by or builds upon the following open-source works:
   **[Fast Laplacian Sharpen](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl)** by [VRGameDevGirl](https://github.com/vrgamegirl19)
   Basis and inspiration for the **TAFastLaplacianSharpen** node.
 ---
-## Tested on the following system (2026-10-03):  
+## Tested on the following system (2026-12-15):
 - CPU: AMD Ryzen 9 5900X
 - RAM: 64GB
 - GPU: RTX 3090 (24GB VRAM)
 - Python: 3.12.10
 - Torch version: 2.11.0+cu130
-- Triton version: 3.6.0.post26
-- LM Studio: 0.4.25 (Build 1)
-- Ollama: 0.35.0  
-- ComfyUI: 0.38.0
+- Triton version: 3.6.0
+- LM Studio: 0.4.31
+- Ollama: 0.40.21
+- ComfyUI: 0.48.0
 
 ## Changelog
 **v2.2.9 added optional `additional_prompt` support to `TA_LLM_PromptSelector`**
