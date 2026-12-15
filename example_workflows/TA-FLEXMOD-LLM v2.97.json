@@ -1,8 +1,8 @@
 {
   "id": "7784efe2-8433-4101-ac0d-f5fbc90119a8",
   "revision": 0,
-  "last_node_id": 2128,
-  "last_link_id": 3420,
+  "last_node_id": 2149,
+  "last_link_id": 3452,
   "nodes": [
     {
       "id": 1310,
@@ -151,7 +151,7 @@
       "type": "GetNode",
       "pos": [
         -580,
-        1210
+        1645
       ],
       "size": [
         210,
@@ -196,7 +196,7 @@
       "type": "GetNode",
       "pos": [
         -580,
-        1245
+        1680
       ],
       "size": [
         210,
@@ -213,7 +213,8 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            3384
+            3384,
+            3449
           ]
         }
       ],
@@ -241,7 +242,7 @@
       "type": "GetNode",
       "pos": [
         -580,
-        1280
+        1715
       ],
       "size": [
         210,
@@ -284,7 +285,7 @@
       "type": "GetNode",
       "pos": [
         -580,
-        1175
+        1610
       ],
       "size": [
         210,
@@ -330,7 +331,7 @@
       "type": "GetNode",
       "pos": [
         -580,
-        1140
+        1575
       ],
       "size": [
         210,
@@ -347,7 +348,8 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            3381
+            3381,
+            3437
           ]
         }
       ],
@@ -375,7 +377,7 @@
       "type": "GetNode",
       "pos": [
         1555,
-        2205
+        2765
       ],
       "size": [
         210,
@@ -451,8 +453,8 @@
       "id": 1589,
       "type": "PrimitiveInt",
       "pos": [
-        1565,
-        2260
+        1670,
+        2640
       ],
       "size": [
         315,
@@ -510,7 +512,7 @@
       "type": "GetNode",
       "pos": [
         1515,
-        2615
+        3175
       ],
       "size": [
         210,
@@ -554,7 +556,7 @@
       "type": "SetNode",
       "pos": [
         1515,
-        2660
+        3220
       ],
       "size": [
         210,
@@ -605,7 +607,7 @@
       "type": "SeedVR2VideoUpscaler",
       "pos": [
         1515,
-        2135
+        2695
       ],
       "size": [
         270,
@@ -823,7 +825,7 @@
       "type": "GetNode",
       "pos": [
         1190,
-        2190
+        2750
       ],
       "size": [
         210,
@@ -866,7 +868,7 @@
       "type": "GetNode",
       "pos": [
         -675,
-        2250
+        2810
       ],
       "size": [
         210,
@@ -911,7 +913,7 @@
       "type": "GetNode",
       "pos": [
         -675,
-        2210
+        2770
       ],
       "size": [
         210,
@@ -956,7 +958,7 @@
       "type": "GetNode",
       "pos": [
         -675,
-        2290
+        2850
       ],
       "size": [
         210,
@@ -1001,7 +1003,7 @@
       "type": "GetNode",
       "pos": [
         -420,
-        2635
+        3195
       ],
       "size": [
         210,
@@ -1047,7 +1049,7 @@
       "type": "TAFilenameGenerator",
       "pos": [
         -1062,
-        2135
+        2695
       ],
       "size": [
         280,
@@ -1195,7 +1197,7 @@
       "type": "TAFilenameGenerator",
       "pos": [
         -1062,
-        2465
+        3025
       ],
       "size": [
         280,
@@ -1344,7 +1346,7 @@
       "type": "CRZLabel",
       "pos": [
         -1062,
-        2050
+        2610
       ],
       "size": [
         300,
@@ -1376,7 +1378,7 @@
       "type": "MarkdownNote",
       "pos": [
         -475,
-        2465
+        3025
       ],
       "size": [
         280,
@@ -1411,7 +1413,7 @@
       "type": "TASageAttentionToggler",
       "pos": [
         -745,
-        328.44102178812943
+        805
       ],
       "size": [
         270,
@@ -1509,7 +1511,7 @@
       "type": "CRZLabel",
       "pos": [
         -745,
-        665
+        1140
       ],
       "size": [
         270,
@@ -1541,7 +1543,7 @@
       "type": "CRZLabel",
       "pos": [
         -744.060856498873,
-        243.44102178812904
+        720
       ],
       "size": [
         265,
@@ -1571,7 +1573,7 @@
       "type": "StringConstant",
       "pos": [
         -745,
-        750
+        1225
       ],
       "size": [
         270,
@@ -1728,7 +1730,7 @@
       "type": "StringConstant",
       "pos": [
         -745,
-        865
+        1340
       ],
       "size": [
         270,
@@ -1774,10 +1776,11 @@
         }
       },
       "widgets_values": [
-        "v2.89"
+        "v2.97"
       ],
       "widgets_values_named": {
-        "string": "v2.89"
+        "string": "v2.89",
+        "value": "v2.91"
       },
       "color": "#1b5363",
       "bgcolor": "#307284"
@@ -2145,7 +2148,7 @@
       "type": "LoadImage",
       "pos": [
         90,
-        1565
+        2000
       ],
       "size": [
         345,
@@ -2282,7 +2285,7 @@
       "type": "TA_LLM_PromptSelector",
       "pos": [
         1020,
-        1085
+        1520
       ],
       "size": [
         225,
@@ -2321,6 +2324,13 @@
             "name": "image2prompt"
           },
           "link": 2808
+        },
+        {
+          "localized_name": "additional_prompt",
+          "name": "additional_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": 3452
         }
       ],
       "outputs": [
@@ -2605,7 +2615,8 @@
           "name": "*",
           "type": "*",
           "links": [
-            3171
+            3171,
+            3429
           ]
         }
       ],
@@ -3298,7 +3309,7 @@
       "id": 870,
       "type": "SetNode",
       "pos": [
-        2505,
+        2980,
         550
       ],
       "size": [
@@ -3315,7 +3326,7 @@
         {
           "name": "*",
           "type": "*",
-          "link": 3171
+          "link": 3428
         }
       ],
       "outputs": [
@@ -3348,7 +3359,7 @@
       "type": "Image Comparer (rgthree)",
       "pos": [
         1795,
-        2135
+        2695
       ],
       "size": [
         1280,
@@ -3436,7 +3447,7 @@
       "type": "CRZLabel",
       "pos": [
         1145,
-        2050
+        2610
       ],
       "size": [
         280,
@@ -3468,7 +3479,7 @@
       "type": "TASaveImageOptional",
       "pos": [
         -770,
-        2465
+        3025
       ],
       "size": [
         270,
@@ -3593,7 +3604,7 @@
       "type": "CRZLabel",
       "pos": [
         -475,
-        2050
+        2610
       ],
       "size": [
         280,
@@ -3625,7 +3636,7 @@
       "type": "TASaveImageWithPrompt",
       "pos": [
         -175,
-        2135
+        2695
       ],
       "size": [
         1295,
@@ -3709,7 +3720,7 @@
       "type": "SeedVR2LoadVAEModel",
       "pos": [
         1145,
-        2310
+        2870
       ],
       "size": [
         355,
@@ -3904,7 +3915,7 @@
       "type": "SeedVR2LoadDiTModel",
       "pos": [
         1145,
-        2665
+        3225
       ],
       "size": [
         360,
@@ -4047,7 +4058,7 @@
       "type": "SaveImage",
       "pos": [
         1515,
-        2575
+        3135
       ],
       "size": [
         270,
@@ -4228,7 +4239,7 @@
       "type": "SetNode",
       "pos": [
         1390,
-        890
+        985
       ],
       "size": [
         225,
@@ -4244,7 +4255,7 @@
         {
           "name": "CONDITIONING",
           "type": "CONDITIONING",
-          "link": 2784
+          "link": 3423
         }
       ],
       "outputs": [
@@ -4315,7 +4326,8 @@
           "type": "CONDITIONING",
           "slot_index": 0,
           "links": [
-            3400
+            3400,
+            3421
           ]
         }
       ],
@@ -4385,7 +4397,7 @@
       "type": "TACleanupSwitch",
       "pos": [
         1145,
-        2925
+        3485
       ],
       "size": [
         270,
@@ -4484,7 +4496,7 @@
       "type": "TASaveImageOptional",
       "pos": [
         -770,
-        2135
+        2695
       ],
       "size": [
         280,
@@ -4638,8 +4650,8 @@
       "id": 1590,
       "type": "MathExpression|pysssss",
       "pos": [
-        1190,
-        2245
+        1450,
+        2640
       ],
       "size": [
         400,
@@ -4723,7 +4735,7 @@
       "type": "TASeedVR2Gate",
       "pos": [
         1145,
-        2135
+        2695
       ],
       "size": [
         345,
@@ -4887,7 +4899,7 @@
       "type": "SetNode",
       "pos": [
         -415,
-        2325
+        2885
       ],
       "size": [
         210,
@@ -4935,7 +4947,7 @@
       "type": "GetNode",
       "pos": [
         -415,
-        2220
+        2780
       ],
       "size": [
         210,
@@ -4980,7 +4992,7 @@
       "type": "GetNode",
       "pos": [
         -415,
-        2255
+        2815
       ],
       "size": [
         210,
@@ -5023,7 +5035,7 @@
       "type": "GetNode",
       "pos": [
         -415,
-        2290
+        2850
       ],
       "size": [
         210,
@@ -5068,7 +5080,7 @@
       "type": "TAFilenameGenerator",
       "pos": [
         -475,
-        2135
+        2695
       ],
       "size": [
         285,
@@ -5254,7 +5266,7 @@
       "type": "TASamplerPreset",
       "pos": [
         -745,
-        1400
+        1835
       ],
       "size": [
         215,
@@ -5363,7 +5375,7 @@
       "type": "SeedVarianceEnhancer",
       "pos": [
         -745,
-        1085
+        1520
       ],
       "size": [
         435,
@@ -5505,7 +5517,7 @@
       "type": "LazySwitchKJ",
       "pos": [
         -290,
-        1085
+        1520
       ],
       "size": [
         230,
@@ -5545,7 +5557,8 @@
           "name": "*",
           "type": "*",
           "links": [
-            3382
+            3382,
+            3447
           ]
         }
       ],
@@ -5576,7 +5589,7 @@
       "type": "TACleanupSwitch",
       "pos": [
         35,
-        1085
+        1520
       ],
       "size": [
         260,
@@ -5675,7 +5688,7 @@
       "type": "SetNode",
       "pos": [
         310.0867181705435,
-        1343.5855235221154
+        1778.5855235221154
       ],
       "size": [
         210,
@@ -5726,7 +5739,7 @@
       "type": "GetNode",
       "pos": [
         35,
-        1265
+        1700
       ],
       "size": [
         210,
@@ -5772,7 +5785,7 @@
       "type": "VAEDecode",
       "pos": [
         155,
-        1265
+        1700
       ],
       "size": [
         140,
@@ -5789,7 +5802,7 @@
           "localized_name": "samples",
           "name": "samples",
           "type": "LATENT",
-          "link": 3399
+          "link": 3451
         },
         {
           "localized_name": "vae",
@@ -6094,7 +6107,7 @@
       "type": "GetNode",
       "pos": [
         -460,
-        1440
+        1875
       ],
       "size": [
         210,
@@ -6112,7 +6125,8 @@
           "name": "INT",
           "type": "INT",
           "links": [
-            3410
+            3410,
+            3440
           ]
         }
       ],
@@ -6140,7 +6154,7 @@
       "type": "easy showAnything",
       "pos": [
         -515,
-        1400
+        1835
       ],
       "size": [
         210,
@@ -6343,7 +6357,7 @@
       "type": "TAKSampler",
       "pos": [
         -290,
-        1220
+        1655
       ],
       "size": [
         310,
@@ -6357,7 +6371,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 3381
+          "link": 3439
         },
         {
           "localized_name": "positive",
@@ -6687,7 +6701,7 @@
       "type": "ShowText|pysssss",
       "pos": [
         1020,
-        1565
+        2000
       ],
       "size": [
         390,
@@ -6780,7 +6794,7 @@
           "name": "clip",
           "shape": 7,
           "type": "CLIP",
-          "link": 3407
+          "link": 3436
         },
         {
           "name": "lora_stack",
@@ -6885,7 +6899,7 @@
           {
             "name": "cm_bubblegum_krea2",
             "strength": "0.75",
-            "active": true,
+            "active": false,
             "expanded": false,
             "clipStrength": "0.75",
             "selected": false,
@@ -6894,10 +6908,10 @@
           {
             "name": "cm_oldman_krea2",
             "strength": "0.75",
-            "active": true,
+            "active": false,
             "expanded": false,
             "clipStrength": "0.75",
-            "selected": true,
+            "selected": false,
             "locked": false
           }
         ]
@@ -6948,7 +6962,7 @@
           {
             "name": "cm_bubblegum_krea2",
             "strength": "0.75",
-            "active": true,
+            "active": false,
             "expanded": false,
             "clipStrength": "0.75",
             "selected": false,
@@ -6957,10 +6971,10 @@
           {
             "name": "cm_oldman_krea2",
             "strength": "0.75",
-            "active": true,
+            "active": false,
             "expanded": false,
             "clipStrength": "0.75",
-            "selected": true,
+            "selected": false,
             "locked": false
           }
         ]
@@ -7029,7 +7043,7 @@
       "type": "TASmartLLM",
       "pos": [
         455,
-        1085
+        1520
       ],
       "size": [
         550,
@@ -7218,7 +7232,7 @@
       "type": "TASmartLLM",
       "pos": [
         455,
-        1565
+        2000
       ],
       "size": [
         550,
@@ -7406,7 +7420,7 @@
       "type": "CRZLabel",
       "pos": [
         -745,
-        1005
+        1440
       ],
       "size": [
         300,
@@ -7436,7 +7450,7 @@
       "type": "CRZLabel",
       "pos": [
         455,
-        1005
+        1440
       ],
       "size": [
         270,
@@ -7468,7 +7482,7 @@
       "type": "RegexReplace",
       "pos": [
         1265,
-        1085
+        1520
       ],
       "size": [
         230,
@@ -7595,7 +7609,7 @@
       "type": "ShowText|pysssss",
       "pos": [
         1020,
-        1140
+        1575
       ],
       "size": [
         385,
@@ -7741,7 +7755,9 @@
           "localized_name": "additional_prompt",
           "name": "additional_prompt",
           "type": "STRING",
-          "links": []
+          "links": [
+            3452
+          ]
         },
         {
           "localized_name": "negative_prompt",
@@ -7817,7 +7833,8 @@
           "name": "width",
           "type": "INT",
           "links": [
-            3416
+            3416,
+            3443
           ]
         },
         {
@@ -7825,7 +7842,8 @@
           "name": "height",
           "type": "INT",
           "links": [
-            3417
+            3417,
+            3444
           ]
         },
         {
@@ -7963,7 +7981,7 @@
       "type": "TAFastLaplacianSharpen",
       "pos": [
         35,
-        1315.622280047679
+        1750.622280047679
       ],
       "size": [
         260.77164253387,
@@ -8039,7 +8057,7 @@
       "type": "MarkdownNote",
       "pos": [
         -745,
-        499.2174391563021
+        975
       ],
       "size": [
         271.2509391435011,
@@ -8101,6 +8119,1161 @@
       },
       "color": "#1d1d1d",
       "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 2129,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1390,
+        895
+      ],
+      "size": [
+        210,
+        26
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 108,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 3421
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            3422
+          ]
+        }
+      ],
+      "title": "ConditioningZeroOut (CFG 1.0)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 2130,
+      "type": "LazySwitchKJ",
+      "pos": [
+        1390,
+        940
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 109,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "*",
+          "link": 3422
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "*",
+          "link": 2784
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "*",
+          "name": "*",
+          "type": "*",
+          "links": [
+            3423
+          ]
+        }
+      ],
+      "title": "Negative Conditioning? (CFG > 1)",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "Node name for S&R": "LazySwitchKJ"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 2131,
+      "type": "LoadImage",
+      "pos": [
+        2670,
+        66
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 114,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3424
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3425
+          ]
+        }
+      ],
+      "title": "🖼️ Copyright Logo Load",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2132,
+      "type": "InvertMask",
+      "pos": [
+        2670,
+        256
+      ],
+      "size": [
+        260,
+        46
+      ],
+      "flags": {},
+      "order": 115,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": 3425
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3430
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InvertMask"
+      },
+      "widgets_values": [],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2135,
+      "type": "ImageScaleBy",
+      "pos": [
+        2950,
+        66
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {},
+      "order": 116,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3424
+        },
+        {
+          "localized_name": "upscale_method",
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_by",
+          "name": "scale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_by"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3426
+          ]
+        }
+      ],
+      "title": "🖼️ Scale Logo Image",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "lanczos",
+        0.25
+      ],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2136,
+      "type": "MaskToImage",
+      "pos": [
+        2950,
+        188
+      ],
+      "size": [
+        260,
+        46
+      ],
+      "flags": {},
+      "order": 117,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": 3430
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3431
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2137,
+      "type": "ImageScaleBy",
+      "pos": [
+        2950,
+        274
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {},
+      "order": 118,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3431
+        },
+        {
+          "localized_name": "upscale_method",
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_by",
+          "name": "scale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_by"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3432
+          ]
+        }
+      ],
+      "title": "🖼️ Scale Logo Mask",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "bilinear",
+        0.25
+      ],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2138,
+      "type": "ImageToMask",
+      "pos": [
+        2950,
+        396
+      ],
+      "size": [
+        260,
+        58
+      ],
+      "flags": {},
+      "order": 119,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3432
+        },
+        {
+          "localized_name": "channel",
+          "name": "channel",
+          "type": "COMBO",
+          "widget": {
+            "name": "channel"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3433
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2133,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        2670,
+        342
+      ],
+      "size": [
+        260,
+        146
+      ],
+      "flags": {},
+      "order": 120,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "destination",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 3429
+        },
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 3426
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": 3433
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resize_source",
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "resize_source"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3427
+          ]
+        }
+      ],
+      "title": "🖼️ Image Composite Masked",
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "color": "#103044",
+      "bgcolor": "#1e435b"
+    },
+    {
+      "id": 2134,
+      "type": "LazySwitchKJ",
+      "pos": [
+        2950,
+        520
+      ],
+      "size": [
+        210,
+        80
+      ],
+      "flags": {},
+      "order": 121,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "*",
+          "link": 3171
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "*",
+          "link": 3427
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "*",
+          "name": "*",
+          "type": "*",
+          "links": [
+            3428
+          ]
+        }
+      ],
+      "title": "CR Overlay Image?",
+      "properties": {
+        "Node name for S&R": "LazySwitchKJ"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#7c2e2e",
+      "bgcolor": "#a54b4b"
+    },
+    {
+      "id": 2139,
+      "type": "PlatosKeyPatchCLIP",
+      "pos": [
+        -745,
+        320
+      ],
+      "size": [
+        270,
+        178
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3407
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "links": [
+            3434
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PlatosKeyPatchCLIP"
+      },
+      "widgets_values": [
+        "",
+        1.0,
+        "",
+        false,
+        true
+      ]
+    },
+    {
+      "id": 2140,
+      "type": "plato_keys.Load",
+      "pos": [
+        -745,
+        575
+      ],
+      "size": [
+        270,
+        100
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "plato_key",
+          "type": "PLATO_KEY",
+          "links": [
+            3435
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "plato_keys.Load"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 2141,
+      "type": "plato_keys.PatchCLIP",
+      "pos": [
+        -460,
+        995
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3434
+        },
+        {
+          "name": "plato_key",
+          "type": "PLATO_KEY",
+          "link": 3435
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "links": [
+            3436
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "plato_keys.PatchCLIP"
+      },
+      "widgets_values": [
+        1.0,
+        1.0,
+        "off",
+        true
+      ]
+    },
+    {
+      "id": 2142,
+      "type": "SkipLayerGuidanceDiTSimple",
+      "pos": [
+        -745,
+        2080
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 110,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 3437
+        },
+        {
+          "localized_name": "double_layers",
+          "name": "double_layers",
+          "type": "STRING",
+          "widget": {
+            "name": "double_layers"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "single_layers",
+          "name": "single_layers",
+          "type": "STRING",
+          "widget": {
+            "name": "single_layers"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "start_percent",
+          "name": "start_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_percent"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "end_percent",
+          "name": "end_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "end_percent"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3438
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.1",
+        "Node name for S&R": "SkipLayerGuidanceDiTSimple"
+      },
+      "widgets_values": [
+        "",
+        "22",
+        0,
+        0.5
+      ],
+      "widgets_values_named": {
+        "double_layers": "",
+        "single_layers": "22",
+        "start_percent": 0,
+        "end_percent": 0.5
+      }
+    },
+    {
+      "id": 2143,
+      "type": "LazySwitchKJ",
+      "pos": [
+        -745,
+        2270
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 111,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "*",
+          "link": 3381
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "*",
+          "link": 3438
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "*",
+          "name": "*",
+          "type": "*",
+          "links": [
+            3439,
+            3446
+          ]
+        }
+      ],
+      "title": "SkipLayerGuidanceDiTSimple? (MOSS & CFG > 1)",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "Node name for S&R": "LazySwitchKJ"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 2144,
+      "type": "RandomNoise",
+      "pos": [
+        -290,
+        2275
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {},
+      "order": 95,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": 3440
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            3441
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        0,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 0
+      }
+    },
+    {
+      "id": 2145,
+      "type": "KSamplerSelect",
+      "pos": [
+        -290,
+        2397
+      ],
+      "size": [
+        260,
+        58
+      ],
+      "flags": {},
+      "order": 96,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            3442
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 2146,
+      "type": "Ideogram4Scheduler",
+      "pos": [
+        -745,
+        2390
+      ],
+      "size": [
+        260,
+        180
+      ],
+      "flags": {},
+      "order": 97,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 3443
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 3444
+        },
+        {
+          "name": "mu",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mu"
+          },
+          "link": null
+        },
+        {
+          "name": "std",
+          "type": "FLOAT",
+          "widget": {
+            "name": "std"
+          },
+          "link": null
+        },
+        {
+          "name": "alpha",
+          "type": "FLOAT",
+          "widget": {
+            "name": "alpha"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            3445
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Ideogram4Scheduler"
+      },
+      "widgets_values": [
+        12,
+        1024,
+        1024,
+        1.25,
+        2.25,
+        0.25
+      ],
+      "widgets_values_named": {
+        "steps": 12,
+        "mu": 1.25,
+        "std": 2.25,
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": 2147,
+      "type": "BasicGuider",
+      "pos": [
+        -290,
+        2495
+      ],
+      "size": [
+        260,
+        58
+      ],
+      "flags": {},
+      "order": 98,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3446
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 3447
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            3448
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      }
+    },
+    {
+      "id": 2148,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        20,
+        2430
+      ],
+      "size": [
+        260,
+        130
+      ],
+      "flags": {},
+      "order": 99,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 3441
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 3448
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 3442
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 3445
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 3449
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            3450
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 2149,
+      "type": "LazySwitchKJ",
+      "pos": [
+        20,
+        1875
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 100,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "*",
+          "link": 3399
+        },
+        {
+          "name": "on_true",
+          "type": "*",
+          "link": 3450
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": [
+            3451
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LazySwitchKJ"
+      },
+      "widgets_values": [
+        false
+      ]
     }
   ],
   "links": [
@@ -8300,8 +9473,8 @@
       2784,
       1869,
       0,
-      1859,
-      0,
+      2130,
+      1,
       "CONDITIONING"
     ],
     [
@@ -8460,7 +9633,7 @@
       3171,
       1982,
       0,
-      870,
+      2134,
       0,
       "*"
     ],
@@ -8692,9 +9865,9 @@
       3381,
       1977,
       0,
-      2107,
+      2143,
       0,
-      "MODEL"
+      "*"
     ],
     [
       3382,
@@ -8780,9 +9953,9 @@
       3399,
       2107,
       0,
-      844,
+      2149,
       0,
-      "LATENT"
+      "*"
     ],
     [
       3400,
@@ -8908,8 +10081,8 @@
       3407,
       2079,
       1,
-      1518,
-      3,
+      2139,
+      0,
       "CLIP"
     ],
     [
@@ -8927,6 +10100,262 @@
       855,
       0,
       "IMAGE"
+    ],
+    [
+      3421,
+      1868,
+      0,
+      2129,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      3422,
+      2129,
+      0,
+      2130,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      3423,
+      2130,
+      0,
+      1859,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      3424,
+      2131,
+      0,
+      2135,
+      0,
+      "IMAGE"
+    ],
+    [
+      3425,
+      2131,
+      1,
+      2132,
+      0,
+      "MASK"
+    ],
+    [
+      3426,
+      2135,
+      0,
+      2133,
+      1,
+      "IMAGE"
+    ],
+    [
+      3427,
+      2133,
+      0,
+      2134,
+      1,
+      "*"
+    ],
+    [
+      3428,
+      2134,
+      0,
+      870,
+      0,
+      "*"
+    ],
+    [
+      3429,
+      1982,
+      0,
+      2133,
+      0,
+      "*"
+    ],
+    [
+      3430,
+      2132,
+      0,
+      2136,
+      0,
+      "MASK"
+    ],
+    [
+      3431,
+      2136,
+      0,
+      2137,
+      0,
+      "IMAGE"
+    ],
+    [
+      3432,
+      2137,
+      0,
+      2138,
+      0,
+      "IMAGE"
+    ],
+    [
+      3433,
+      2138,
+      0,
+      2133,
+      2,
+      "MASK"
+    ],
+    [
+      3434,
+      2139,
+      0,
+      2141,
+      0,
+      "CLIP"
+    ],
+    [
+      3435,
+      2140,
+      0,
+      2141,
+      1,
+      "PLATO_KEY"
+    ],
+    [
+      3436,
+      2141,
+      0,
+      1518,
+      3,
+      "CLIP"
+    ],
+    [
+      3437,
+      1977,
+      0,
+      2142,
+      0,
+      "MODEL"
+    ],
+    [
+      3438,
+      2142,
+      0,
+      2143,
+      1,
+      "*"
+    ],
+    [
+      3439,
+      2143,
+      0,
+      2107,
+      0,
+      "MODEL"
+    ],
+    [
+      3440,
+      2111,
+      0,
+      2144,
+      0,
+      "INT"
+    ],
+    [
+      3441,
+      2144,
+      0,
+      2148,
+      0,
+      "NOISE"
+    ],
+    [
+      3442,
+      2145,
+      0,
+      2148,
+      2,
+      "SAMPLER"
+    ],
+    [
+      3443,
+      2120,
+      0,
+      2146,
+      1,
+      "INT"
+    ],
+    [
+      3444,
+      2120,
+      1,
+      2146,
+      2,
+      "INT"
+    ],
+    [
+      3445,
+      2146,
+      0,
+      2148,
+      3,
+      "SIGMAS"
+    ],
+    [
+      3446,
+      2143,
+      0,
+      2147,
+      0,
+      "MODEL"
+    ],
+    [
+      3447,
+      1995,
+      0,
+      2147,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      3448,
+      2147,
+      0,
+      2148,
+      1,
+      "GUIDER"
+    ],
+    [
+      3449,
+      1079,
+      0,
+      2148,
+      4,
+      "LATENT"
+    ],
+    [
+      3450,
+      2148,
+      0,
+      2149,
+      1,
+      "*"
+    ],
+    [
+      3451,
+      2149,
+      0,
+      844,
+      0,
+      "LATENT"
+    ],
+    [
+      3452,
+      2061,
+      1,
+      1881,
+      3,
+      "STRING"
     ]
   ],
   "groups": [],
